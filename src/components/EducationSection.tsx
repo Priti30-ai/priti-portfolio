@@ -3,10 +3,10 @@ import { useRef } from "react";
 
 const timeline = [
   {
-    title: "Diploma in Computer Technology",
-    subtitle: "Government Polytechnic, Nashik",
+    title: "B.E. in Information Technology (Direct Second Year)",
+    subtitle: "Dr. D.Y. Patil Institute of Technology, Pimpri, Pune",
     description:
-      "Built strong technical foundations in programming, data structures, and system fundamentals.",
+      "Currently pursuing engineering with focus on scalable systems, AI integration, and modern web technologies.",
   },
   {
     title: "Internship – Python, Data Science & AI/ML",
@@ -15,10 +15,10 @@ const timeline = [
       "Worked on real-world machine learning projects, data preprocessing, model building, and analytics workflows.",
   },
   {
-    title: "B.E. in Information Technology (Direct Second Year)",
-    subtitle: "Dr. D.Y. Patil Institute of Technology, Pimpri, Pune",
+    title: "Diploma in Computer Technology",
+    subtitle: "Government Polytechnic, Nashik",
     description:
-      "Currently pursuing engineering with focus on scalable systems, AI integration, and modern web technologies.",
+      "Built strong technical foundations in programming, data structures, and system fundamentals.",
   },
 ];
 
@@ -29,15 +29,15 @@ const EducationSection = () => {
   return (
     <section id="education" className="section-padding" ref={ref}>
       
-      {/* Main Container (NO text-center here) */}
-      <div className="container-narrow mx-auto">
+      {/* Main Container */}
+      <div className="container-narrow">
         
         {/* Section Heading - LEFT ALIGNED */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="mb-12 text-left"
+          className="mb-12"
         >
           <p className="text-sm font-mono text-primary mb-3 tracking-widest uppercase">
             Education
@@ -53,25 +53,25 @@ const EducationSection = () => {
         </motion.div>
 
         {/* Cards Section */}
-        <div className="space-y-10">
+        <div className="grid grid-cols-1 gap-8">
           {timeline.map(({ title, subtitle, description }, i) => (
             <motion.div
               key={title}
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: i * 0.2 }}
-              className="glass rounded-xl p-8 hover:glow transition-all duration-300"
+              className="glass rounded-xl p-8 hover:glow transition-all duration-300 group flex flex-col hover:-translate-y-2"
             >
-              {/* Card Content LEFT ALIGNED for professional look */}
-              <h3 className="text-xl font-semibold text-foreground mb-2">
+              {/* Card Content */}
+              <h3 className="text-2xl font-semibold text-foreground mb-3">
                 {title}
               </h3>
 
-              <p className="text-primary text-base mb-3">
+              <p className="text-primary text-lg font-medium mb-4">
                 {subtitle}
               </p>
 
-              <p className="text-base text-muted-foreground max-w-2xl">
+              <p className="text-base text-muted-foreground leading-relaxed">
                 {description}
               </p>
             </motion.div>

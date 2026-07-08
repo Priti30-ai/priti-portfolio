@@ -59,7 +59,13 @@
 
   html {
     scroll-behavior: smooth;
-    font-size: 20px;
+    font-size: 16px;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 16px;
+    }
   }
 
   body {
@@ -135,13 +141,10 @@
   }
 
   .section-padding {
-    @apply py-24 px-4 sm:px-6 lg:px-8;
+    @apply min-h-screen flex flex-col items-center justify-center py-16 sm:py-20 lg:py-24 px-2 sm:px-4 lg:px-6;
   }
 
   .container-narrow {
-    @apply max-w-5xl mx-auto;
-  }
-  p {
-  text-align: justify;
+    @apply max-w-screen-xl mx-auto px-2 sm:px-4 lg:px-6;
   }
 }

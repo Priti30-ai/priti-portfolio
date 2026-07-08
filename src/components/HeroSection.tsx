@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Github, Linkedin, ExternalLink, Download, Mail } from "lucide-react";
-import profile from "@/assets/profile.jpeg";
+import profile from "@/assets/profile-professional.png";
 
 const socials = [
   { icon: Github, href: "https://github.com/Priti30-ai", label: "GitHub" },
@@ -10,7 +10,7 @@ const socials = [
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center section-padding pt-32 overflow-hidden">
+    <section className="relative section-padding overflow-hidden">
 
       {/* Background glow orbs */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-primary/10 blur-[120px] animate-pulse-glow" />
@@ -26,7 +26,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex flex-col lg:flex-row items-center justify-between gap-16"
+          className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12"
         >
 
           {/* LEFT SIDE - TEXT */}
@@ -168,6 +168,7 @@ const HeroSection = () => {
 
       </div>
     </section>
+    
   );
 };
 

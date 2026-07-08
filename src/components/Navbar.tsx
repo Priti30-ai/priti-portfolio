@@ -27,8 +27,8 @@ const Navbar = () => {
       }`}
     >
       <div className="container-narrow flex items-center justify-between">
-        <a href="#" className="text-xl font-bold gradient-text font-display">
-          &lt;Priti /&gt;
+        <a href="#" className="flex items-center">
+          <img src="/logo.png" alt="Priti Logo" className="h-12 w-auto" />
         </a>
 
         {/* Desktop */}
