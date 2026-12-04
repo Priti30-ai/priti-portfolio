@@ -3,6 +3,7 @@ import { Menu, X, Sun, Moon, Search } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "@/hooks/use-theme";
 import { NAV_SECTIONS } from "@/data/profile";
+import BrandLogo from "@/components/BrandLogo";
 
 interface NavbarProps {
   onOpenCommand: () => void;
@@ -56,7 +57,7 @@ const Navbar = ({ onOpenCommand }: NavbarProps) => {
           onClick={(e) => handleLinkClick(e, "home")}
           className="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
         >
-          <img src="/logo.png" alt="Priti Ahire Logo" className="h-9 w-auto rounded-md" />
+          <BrandLogo className="h-9 w-9 shrink-0" />
           <span className="font-display font-semibold text-sm sm:text-base tracking-tight text-foreground hidden sm:inline">
             Priti Ahire
           </span>

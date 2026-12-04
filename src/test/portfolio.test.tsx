@@ -37,8 +37,8 @@ describe("Portfolio data integrity", () => {
     expect(SKILL_CATEGORIES.map((c) => c.title)).toEqual([
       "Frontend",
       "Backend",
-      "Database",
-      "AI / ML",
+      "Databases",
+      "AI & Machine Learning",
       "Generative AI",
       "Cloud & Tools",
     ]);
@@ -46,13 +46,12 @@ describe("Portfolio data integrity", () => {
 });
 
 describe("Portfolio UI interactions", () => {
-  it("renders all primary sections without academic marks or accuracy metric containers", () => {
+  it("renders all primary sections including internship, certifications, and hero CTAs", () => {
     render(<App />);
-    expect(screen.getAllByText(/Priti Ahire/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Priti Shashikant Ahire/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Third Year/i).length).toBeGreaterThan(0);
-    expect(screen.queryByText(/9\.35/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/92\.5%/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/0\.8837/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Sumago Infotech, Nashik/i)).toBeInTheDocument();
+    expect(screen.getByText(/MATLAB Onramp/i)).toBeInTheDocument();
 
     for (const id of [
       "home",
@@ -61,6 +60,7 @@ describe("Portfolio UI interactions", () => {
       "skills",
       "experience",
       "projects",
+      "certifications",
       "profiles",
       "contact",
     ]) {
@@ -92,7 +92,7 @@ describe("Portfolio UI interactions", () => {
       name: /view details for preflight/i,
     });
     fireEvent.click(preflightDetailsBtn);
-    const dialog = screen.getByRole("dialog");
+    const dialog = await screen.findByRole("dialog");
     expect(within(dialog).getByText("PreFlight")).toBeInTheDocument();
     expect(within(dialog).getByText("Problem Statement")).toBeInTheDocument();
   });

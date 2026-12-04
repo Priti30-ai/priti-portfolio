@@ -56,7 +56,7 @@ const skillIconMap: Record<string, LucideIcon> = {
   "Deep Learning": Network,
   NLP: Brain,
   CNN: Layers,
-  LLMs: Sparkles,
+  "LLM concepts": Sparkles,
   "RAG concepts": Layers,
   "Generative AI": Sparkles,
   "Agentic AI exploration": Bot,

@@ -1,20 +1,22 @@
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
 import BackToTop from "@/components/BackToTop";
-import CommandPalette from "@/components/CommandPalette";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
 import EducationSection from "@/components/EducationSection";
 import SkillsSection from "@/components/SkillsSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import ProjectsSection from "@/components/ProjectsSection";
+import CertificationsSection from "@/components/CertificationsSection";
 import AchievementsSection from "@/components/AchievementsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
-import ProjectModal from "@/components/ProjectModal";
-import ResumeModal from "@/components/ResumeModal";
 import type { ProjectItem } from "@/data/projects";
+
+const ProjectModal = lazy(() => import("@/components/ProjectModal"));
+const ResumeModal = lazy(() => import("@/components/ResumeModal"));
+const CommandPalette = lazy(() => import("@/components/CommandPalette"));
 
 const Index = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -33,6 +35,7 @@ const Index = () => {
         <SkillsSection />
         <ExperienceSection />
         <ProjectsSection onSelectProject={setSelectedProject} />
+        <CertificationsSection />
         <AchievementsSection onOpenResume={() => setResumeOpen(true)} />
         <ContactSection />
       </main>
@@ -40,22 +43,26 @@ const Index = () => {
       <Footer />
       <BackToTop />
 
-      <ProjectModal
-        project={selectedProject}
-        open={Boolean(selectedProject)}
-        onOpenChange={(open) => {
-          if (!open) setSelectedProject(null);
-        }}
-      />
+      <Suspense fallback={null}>
+        {selectedProject && (
+          <ProjectModal
+            project={selectedProject}
+            open={Boolean(selectedProject)}
+            onOpenChange={(open) => {
+              if (!open) setSelectedProject(null);
+            }}
+          />
+        )}
 
-      <ResumeModal open={resumeOpen} onOpenChange={setResumeOpen} />
+        {resumeOpen && <ResumeModal open={resumeOpen} onOpenChange={setResumeOpen} />}
 
-      <CommandPalette
-        open={commandOpen}
-        onOpenChange={setCommandOpen}
-        onSelectProject={setSelectedProject}
-        onOpenResume={() => setResumeOpen(true)}
-      />
+        <CommandPalette
+          open={commandOpen}
+          onOpenChange={setCommandOpen}
+          onSelectProject={setSelectedProject}
+          onOpenResume={() => setResumeOpen(true)}
+        />
+      </Suspense>
     </div>
   );
 };

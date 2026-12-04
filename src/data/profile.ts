@@ -22,14 +22,32 @@ export interface EducationEntry {
   summary: string;
 }
 
-export interface ExperienceItem {
+export interface InternshipEntry {
+  id: string;
+  role: string;
+  organization: string;
+  type: string;
+  summary: string;
+  learnings: string[];
+  technologies: string[];
+}
+
+export interface ProjectExperienceItem {
   id: string;
   number: string;
-  title: string;
-  contextType: "Internship" | "Project Experience" | "Cloud Exploration";
-  organization: string;
+  projectTitle: string;
+  focusArea: string;
   summary: string;
   technologies: string[];
+}
+
+export interface CertificationItem {
+  id: string;
+  name: string;
+  issuer: string;
+  dateLabel: string;
+  description: string;
+  certificateUrl?: string;
 }
 
 export const NAV_SECTIONS = [
@@ -39,7 +57,7 @@ export const NAV_SECTIONS = [
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
-  { id: "profiles", label: "Profiles" },
+  { id: "certifications", label: "Certifications" },
   { id: "contact", label: "Contact" },
 ] as const;
 
@@ -52,12 +70,12 @@ export const PROFILE = {
   heroHeadlineAccent: "Exploring Intelligent Technologies.",
   heroRoles: [
     "Third Year B.E. IT Student",
-    "Full-Stack MERN Developer",
-    "AI/ML & Deep Learning Builder",
-    "AWS & Generative AI Explorer",
+    "Full-Stack Developer (MERN)",
+    "AI/ML & Deep Learning Enthusiast",
+    "Generative AI & Cloud Explorer",
   ],
   heroIntro:
-    "Third Year B.E. IT student passionate about full-stack development, AI/ML, and building practical technology solutions.",
+    "Third Year B.E. Information Technology student passionate about full-stack web development, AI/ML, and building practical software solutions.",
   aboutStatement:
     "An IT engineering student who enjoys building full-stack applications, exploring AI-powered solutions, and working with emerging technologies.",
   aboutSubtext:
@@ -121,8 +139,8 @@ export const INTEREST_PILLARS: InterestItem[] = [
   },
   {
     id: "problem-solving",
-    title: "Problem Solving",
-    tag: "DSA · Debugging · Clean Design",
+    title: "Building Practical Software Solutions",
+    tag: "Clean Architecture · Real-World Apps",
     iconName: "Target",
   },
 ];
@@ -150,45 +168,89 @@ export const EDUCATION_ITEMS: EducationEntry[] = [
   },
 ];
 
-export const EXPERIENCE_ITEMS: ExperienceItem[] = [
+export const INTERNSHIP_EXPERIENCE: InternshipEntry = {
+  id: "sumago-internship",
+  role: "Intern — Python, Data Science & AI/ML Exposure",
+  organization: "Sumago Infotech, Nashik",
+  type: "Industrial Internship",
+  summary:
+    "Gained practical exposure to Python programming, data science workflows, and introductory artificial intelligence and machine learning concepts—building the foundation for my applied AI/ML projects.",
+  learnings: [
+    "Practiced Python programming and structured data preprocessing workflows",
+    "Learned core Data Science concepts including exploratory analysis and visualization",
+    "Explored Artificial Intelligence and Machine Learning model-building fundamentals",
+  ],
+  technologies: ["Python", "Data Science", "Artificial Intelligence", "Machine Learning"],
+};
+
+export const PROJECT_EXPERIENCES: ProjectExperienceItem[] = [
   {
-    id: "internship",
+    id: "exp-studyvault",
     number: "01",
-    title: "Internship",
-    contextType: "Internship",
-    organization: "Sumago Infotech, Nashik",
+    projectTitle: "StudyVault",
+    focusArea: "MERN Stack & AWS Cloud",
     summary:
-      "Hands-on exposure to Python programming, Data Science workflows, data preprocessing, and AI/ML fundamentals.",
-    technologies: ["Python", "Data Science", "AI/ML", "Data Preprocessing"],
+      "Engineered a cloud document management app with Express REST APIs, JWT HS256 authentication, private AWS S3 storage (users/ prefix), MongoDB Atlas, and EC2 deployment prep.",
+    technologies: ["React", "Node.js", "Express.js", "MongoDB Atlas", "AWS S3", "AWS EC2"],
   },
   {
-    id: "fullstack",
+    id: "exp-ai-image",
     number: "02",
-    title: "Full-Stack Development",
-    contextType: "Project Experience",
-    organization: "StudyVault | Agrishop | Civic Issues Platform",
+    projectTitle: "AI-Generated Image Detection",
+    focusArea: "Python, TensorFlow & CNN",
     summary:
-      "Built end-to-end web and mobile-oriented applications covering REST APIs, JWT security, e-commerce flows, and database design.",
-    technologies: ["React", "Node.js", "Express", "MongoDB", "PHP", "MySQL"],
+      "Built and evaluated a Convolutional Neural Network classifier on the 120,000-image CIFAKE dataset to distinguish real photographs from synthetic visuals.",
+    technologies: ["Python", "TensorFlow", "Keras", "CNN", "Scikit-learn"],
   },
   {
-    id: "aiml",
+    id: "exp-civic",
     number: "03",
-    title: "AI & Machine Learning",
-    contextType: "Project Experience",
-    organization: "AI-Generated Image Detection | PreFlight",
+    projectTitle: "Civic Issues Reporting",
+    focusArea: "React Native & MERN",
     summary:
-      "Developed CNN image classification pipelines on the CIFAKE dataset and automated AI matching and evaluation workflows.",
-    technologies: ["Python", "TensorFlow", "Keras", "CNN", "Model Evaluation"],
+      "Designed a mobile and web reporting prototype supporting photo-backed civic issue submission, location tagging, and administrative resolution workflows.",
+    technologies: ["React Native", "React.js", "Node.js", "Express.js", "MongoDB"],
   },
   {
-    id: "cloud",
+    id: "exp-agrishop",
     number: "04",
-    title: "Cloud Computing",
-    contextType: "Cloud Exploration",
-    organization: "StudyVault (Project-Based Cloud Deployment)",
+    projectTitle: "Agrishop",
+    focusArea: "PHP & MySQL",
     summary:
-      "Explored private AWS S3 bucket isolation, AWS EC2 hosting, Docker workflows, and MongoDB Atlas integration.",
-    technologies: ["AWS EC2", "AWS S3", "MongoDB Atlas", "Docker", "Deployment"],
+      "Developed an agriculture-focused e-commerce web platform featuring product catalogs, shopping cart, order workflows, and SMS/email notifications.",
+    technologies: ["HTML", "CSS", "Tailwind CSS", "JavaScript", "PHP", "MySQL"],
+  },
+  {
+    id: "exp-preflight",
+    number: "05",
+    projectTitle: "PreFlight",
+    focusArea: "AI/ML Development & Evaluation",
+    summary:
+      "Contributed to AI-powered matching and analysis workflows backed by automated AI testing and quantitative benchmark evaluation pipelines.",
+    technologies: ["AI / ML", "Intelligent Matching", "Automated Testing", "Evaluation"],
+  },
+];
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: "matlab-onramp",
+    name: "MATLAB Onramp",
+    issuer: "MathWorks",
+    dateLabel: "Listed on Resume (Upload pending)",
+    description: "Fundamentals of MATLAB programming, matrix operations, and data visualization.",
+  },
+  {
+    id: "statistics-onramp",
+    name: "Statistics Onramp",
+    issuer: "MathWorks",
+    dateLabel: "Listed on Resume (Upload pending)",
+    description: "Core statistical distributions, hypothesis concepts, and exploratory data analysis.",
+  },
+  {
+    id: "ml-onramp",
+    name: "Machine Learning Onramp",
+    issuer: "MathWorks",
+    dateLabel: "Listed on Resume (Upload pending)",
+    description: "Introduction to supervised machine learning models and classification workflows.",
   },
 ];

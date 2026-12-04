@@ -8,6 +8,7 @@ import {
   FileText,
   ArrowRight,
   Terminal,
+  Mail,
 } from "lucide-react";
 import profileImg from "@/assets/profile-professional.png";
 import { PROFILE } from "@/data/profile";
@@ -110,31 +111,39 @@ const HeroSection = ({ onOpenResume }: HeroSectionProps) => {
             </p>
 
             {/* Primary Actions */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 mb-8">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-7">
               <a
                 href="#projects"
-                className="gradient-bg text-primary-foreground px-6 py-3 rounded-lg text-sm sm:text-base font-medium hover:opacity-90 transition-opacity shadow-sm inline-flex items-center gap-2"
+                className="gradient-bg text-primary-foreground px-5 py-2.5 rounded-lg text-sm sm:text-base font-medium hover:opacity-90 transition-opacity shadow-sm inline-flex items-center gap-2"
               >
-                <span>Explore Projects</span>
+                <span>View Projects</span>
                 <ArrowRight size={16} />
               </a>
 
               <a
                 href={PROFILE.resumePath}
                 download={PROFILE.resumeDownloadName}
-                className="px-5 py-3 rounded-lg text-sm sm:text-base font-medium border border-border bg-card text-foreground hover:border-primary/50 transition-colors inline-flex items-center gap-2"
+                className="px-5 py-2.5 rounded-lg text-sm sm:text-base font-medium border border-border bg-card text-foreground hover:border-primary/50 transition-colors inline-flex items-center gap-2"
               >
                 <Download size={16} className="text-primary" />
                 <span>Download Resume</span>
               </a>
 
+              <a
+                href="#contact"
+                className="px-5 py-2.5 rounded-lg text-sm sm:text-base font-medium border border-border bg-secondary/50 text-foreground hover:border-primary/50 transition-colors inline-flex items-center gap-2"
+              >
+                <Mail size={16} className="text-accent" />
+                <span>Contact Me</span>
+              </a>
+
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="px-4 py-3 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1.5"
+                className="px-3.5 py-2.5 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1.5"
               >
                 <FileText size={15} />
-                <span>Preview</span>
+                <span>View Resume</span>
               </button>
             </div>
 
@@ -188,6 +197,7 @@ const HeroSection = ({ onOpenResume }: HeroSectionProps) => {
                   alt="Priti Shashikant Ahire"
                   width={352}
                   height={440}
+                  decoding="async"
                   className="w-full h-auto object-cover object-top block"
                 />
               </div>

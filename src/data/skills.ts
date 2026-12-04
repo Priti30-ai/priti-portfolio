@@ -18,11 +18,11 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     title: "Frontend",
     iconName: "Monitor",
     skills: [
-      { name: "React", status: "applied" },
-      { name: "JavaScript", status: "applied" },
-      { name: "TypeScript", status: "applied" },
       { name: "HTML", status: "applied" },
       { name: "CSS", status: "applied" },
+      { name: "JavaScript", status: "applied" },
+      { name: "TypeScript", status: "applied" },
+      { name: "React", status: "applied" },
       { name: "Tailwind CSS", status: "applied" },
     ],
   },
@@ -39,8 +39,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
-    id: "database",
-    title: "Database",
+    id: "databases",
+    title: "Databases",
     iconName: "Database",
     skills: [
       { name: "MongoDB", status: "applied" },
@@ -52,15 +52,15 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     id: "aiml",
-    title: "AI / ML",
+    title: "AI & Machine Learning",
     iconName: "Brain",
     skills: [
       { name: "TensorFlow", status: "applied" },
       { name: "Keras", status: "applied" },
       { name: "Scikit-learn", status: "applied" },
+      { name: "CNN", status: "applied" },
       { name: "Deep Learning", status: "applied" },
       { name: "NLP", status: "exploring" },
-      { name: "CNN", status: "applied" },
     ],
   },
   {
@@ -68,7 +68,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     title: "Generative AI",
     iconName: "Sparkles",
     skills: [
-      { name: "LLMs", status: "exploring" },
+      { name: "LLM concepts", status: "exploring" },
       { name: "RAG concepts", status: "exploring" },
       { name: "Generative AI", status: "exploring" },
       { name: "Agentic AI exploration", status: "exploring" },

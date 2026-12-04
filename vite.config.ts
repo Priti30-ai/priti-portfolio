@@ -17,4 +17,15 @@ export default defineConfig(() => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "vendor-react": ["react", "react-dom", "react-router-dom"],
+          "vendor-motion": ["framer-motion"],
+          "vendor-radix": ["@radix-ui/react-dialog", "@radix-ui/react-scroll-area"],
+        },
+      },
+    },
+  },
 }));

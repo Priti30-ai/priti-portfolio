@@ -17,6 +17,12 @@ interface ProjectVisualProps {
   featured?: boolean;
 }
 
+const VisualBadge = () => (
+  <span className="absolute top-2.5 right-3 z-10 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-background/80 border border-border/70 text-muted-foreground">
+    Architecture Visual
+  </span>
+);
+
 const ProjectVisual = ({ projectId, featured = false }: ProjectVisualProps) => {
   const heightClass = featured ? "h-44 sm:h-48" : "h-36 sm:h-40";
 
@@ -25,6 +31,7 @@ const ProjectVisual = ({ projectId, featured = false }: ProjectVisualProps) => {
       <div
         className={`relative ${heightClass} w-full overflow-hidden border-b border-border/70 bg-gradient-to-br from-violet-500/15 via-background to-cyan-500/15 p-5 flex items-center justify-center`}
       >
+        <VisualBadge />
         <div aria-hidden="true" className="absolute inset-0 bg-tech-grid opacity-30" />
         <div className="relative z-10 flex items-center gap-2.5 sm:gap-4">
           <div className="rounded-lg border border-border bg-card/90 px-3 py-2 text-center shadow-sm">
@@ -52,6 +59,7 @@ const ProjectVisual = ({ projectId, featured = false }: ProjectVisualProps) => {
       <div
         className={`relative ${heightClass} w-full overflow-hidden border-b border-border/70 bg-gradient-to-br from-cyan-500/15 via-background to-indigo-500/15 p-5 flex items-center justify-center`}
       >
+        <VisualBadge />
         <div aria-hidden="true" className="absolute inset-0 bg-tech-grid opacity-30" />
         <div className="relative z-10 flex items-center gap-3 sm:gap-4">
           <div className="rounded-lg border border-border bg-card/90 px-3 py-2 text-center shadow-sm">
@@ -79,6 +87,7 @@ const ProjectVisual = ({ projectId, featured = false }: ProjectVisualProps) => {
       <div
         className={`relative ${heightClass} w-full overflow-hidden border-b border-border/70 bg-gradient-to-br from-sky-500/15 via-background to-purple-500/15 p-5 flex items-center justify-center`}
       >
+        <VisualBadge />
         <div aria-hidden="true" className="absolute inset-0 bg-tech-grid opacity-25" />
         <div className="relative z-10 flex items-center gap-3">
           <div className="rounded-lg border border-border bg-card/95 px-3.5 py-2.5 flex items-center gap-2">
@@ -100,6 +109,7 @@ const ProjectVisual = ({ projectId, featured = false }: ProjectVisualProps) => {
       <div
         className={`relative ${heightClass} w-full overflow-hidden border-b border-border/70 bg-gradient-to-br from-amber-500/12 via-background to-rose-500/12 p-5 flex items-center justify-center`}
       >
+        <VisualBadge />
         <div aria-hidden="true" className="absolute inset-0 bg-tech-grid opacity-25" />
         <div className="relative z-10 flex items-center gap-3">
           <div className="rounded-lg border border-border bg-card/95 px-3.5 py-2.5 flex items-center gap-2">
@@ -120,6 +130,7 @@ const ProjectVisual = ({ projectId, featured = false }: ProjectVisualProps) => {
       <div
         className={`relative ${heightClass} w-full overflow-hidden border-b border-border/70 bg-gradient-to-br from-emerald-500/12 via-background to-teal-500/12 p-5 flex items-center justify-center`}
       >
+        <VisualBadge />
         <div aria-hidden="true" className="absolute inset-0 bg-tech-grid opacity-25" />
         <div className="relative z-10 flex items-center gap-3">
           <div className="rounded-lg border border-emerald-500/35 bg-card/95 px-3.5 py-2.5 flex items-center gap-2">
@@ -139,6 +150,7 @@ const ProjectVisual = ({ projectId, featured = false }: ProjectVisualProps) => {
     <div
       className={`relative ${heightClass} w-full overflow-hidden border-b border-border/70 bg-gradient-to-br from-purple-500/12 via-background to-indigo-500/12 p-5 flex items-center justify-center`}
     >
+      <VisualBadge />
       <div aria-hidden="true" className="absolute inset-0 bg-tech-grid opacity-25" />
       <div className="relative z-10 flex items-center gap-3">
         <div className="rounded-lg border border-border bg-card/95 px-3 py-2 flex items-center gap-2">

@@ -1,6 +1,8 @@
 # Priti Shashikant Ahire — Developer Portfolio
 
-Personal developer portfolio showcasing full-stack web applications, AI/ML and deep learning projects, cloud deployment work, technical skills, and academic background.
+Personal developer portfolio showcasing full-stack web applications, AI/ML and deep learning projects, cloud deployment work, technical skills, certifications, and academic background.
+
+- **Live Deployment**: [priti-portfolio-peach.vercel.app](https://priti-portfolio-peach.vercel.app/)
 
 ---
 
@@ -40,12 +42,14 @@ Personal developer portfolio showcasing full-stack web applications, AI/ML and d
 ```text
 priti-portfolio-main/
 ├── public/
+│   ├── favicon.svg
 │   ├── logo.png
 │   └── Priti Ahire Resume.pdf
 ├── src/
 │   ├── assets/
 │   ├── components/
 │   │   ├── ui/
+│   │   ├── BrandLogo.tsx
 │   │   ├── Navbar.tsx
 │   │   ├── HeroSection.tsx
 │   │   ├── AboutSection.tsx
@@ -56,6 +60,7 @@ priti-portfolio-main/
 │   │   ├── ProjectCard.tsx
 │   │   ├── ProjectVisual.tsx
 │   │   ├── ProjectModal.tsx
+│   │   ├── CertificationsSection.tsx
 │   │   ├── AchievementsSection.tsx
 │   │   ├── ResumeModal.tsx
 │   │   ├── ContactSection.tsx
@@ -71,6 +76,7 @@ priti-portfolio-main/
 ├── .env.example
 ├── index.html
 ├── package.json
+├── vercel.json
 └── vite.config.ts
 ```
 
