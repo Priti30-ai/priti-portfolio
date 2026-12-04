@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 
 <head>
   <!-- Google tag (gtag.js) -->
@@ -8,21 +8,47 @@
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-ZGDW75C312');
+  </script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        var root = document.documentElement;
+        if (saved === "light") {
+          root.classList.remove("dark");
+        } else {
+          root.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Priti | Full-Stack Developer Portfolio</title>
+  <title>Priti Shashikant Ahire | Full-Stack Developer & AI/ML Portfolio</title>
   <meta name="description"
-    content="Priti - MERN Stack Developer, AI/ML Enthusiast & Problem Solver. Building scalable web apps with AI integration." />
-  <meta name="author" content="Priti" />
-  <meta property="og:title" content="Priti | Full-Stack Developer Portfolio" />
-  <meta property="og:description" content="MERN Stack Developer, AI/ML Enthusiast & Problem Solver" />
+    content="Portfolio of Priti Shashikant Ahire — Information Technology engineering student building MERN full-stack applications, cloud deployments on AWS, and AI/ML & Generative AI solutions." />
+  <meta name="keywords"
+    content="Priti Ahire, Priti Shashikant Ahire, Full-Stack Developer, MERN Stack, AI ML Portfolio, Deep Learning, Generative AI, AWS, DYP Pimpri" />
+  <meta name="author" content="Priti Shashikant Ahire" />
+  <meta name="theme-color" content="#070913" />
+
+  <meta property="og:title" content="Priti Shashikant Ahire | Full-Stack Developer & AI/ML Portfolio" />
+  <meta property="og:description"
+    content="IT Engineering student building scalable MERN web applications, AWS cloud architectures, and AI/ML & Generative AI projects." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="/logo.png" />
 
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Priti Shashikant Ahire | Full-Stack Developer & AI/ML Portfolio" />
+  <meta name="twitter:description"
+    content="Full-Stack Developer, AI/ML Enthusiast, Generative AI & Cloud Computing Explorer." />
+  <meta name="twitter:image" content="/logo.png" />
+
   <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 </head>
 
 <body>

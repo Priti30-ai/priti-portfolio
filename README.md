@@ -1,66 +1,113 @@
-# 🌐 Priti Portfolio
+# Priti Shashikant Ahire — Developer Portfolio
 
-This is my personal portfolio website designed to showcase my projects, technical skills, and experience in Web Development, Artificial Intelligence, and Software Engineering.
-
-The portfolio highlights my work, provides insights into my technical capabilities, and serves as a central place to explore my development journey.
+Personal developer portfolio showcasing full-stack web applications, AI/ML and deep learning projects, cloud deployment work, technical skills, and academic background.
 
 ---
 
-## 🚀 About the Project
+## Highlights & Features
 
-This portfolio is built with a focus on clean design, responsiveness, and performance. It demonstrates my ability to build modern web applications using industry-relevant technologies.
-
-The website includes sections for projects, skills, education, and contact, making it easy to understand my profile as a developer.
-
----
-
-## ✨ Features
-
-- Modern and visually appealing user interface  
-- Fully responsive design for all devices  
-- Smooth navigation and user experience  
-- Dedicated sections for projects and skills  
-- Fast and optimized performance  
-- Contact section for easy communication  
+- **Modern Dark/Light Theme**: Deep obsidian-navy primary theme with persisted light/dark mode toggle and `prefers-reduced-motion` support.
+- **Interactive Navigation**: Sticky navbar with active section tracking, scroll progress bar, responsive mobile drawer, back-to-top control, and `Ctrl+K` quick-navigation command palette.
+- **Project Showcase & Modals**: Category filtering, technology/name search, bespoke architectural visuals, and detailed modals covering problem statements, solutions, architecture flows, and repository links.
+- **Resume Preview & Download**: Built-in PDF preview modal and direct download for `public/Priti Ahire Resume.pdf`.
+- **Contact Form**: Client-side validation with EmailJS support via environment variables (`.env.example`) and a direct `mailto:` fallback.
 
 ---
 
-## 🛠️ Tech Stack
+## Featured Projects
 
-- **Frontend:** React, TypeScript  
-- **Styling:** Tailwind CSS, shadcn-ui  
-- **Build Tool:** Vite  
-- **Version Control:** Git and GitHub  
+1. **StudyVault** — MERN cloud document management system with private AWS S3 storage (`users/` prefix), JWT HS256 security, Docker workflow, and AWS EC2 deployment.
+2. **AI-Generated Image Detection System** — TensorFlow/Keras Convolutional Neural Network trained on the 120,000-image CIFAKE dataset.
+3. **PreFlight** — AI/ML-powered analysis and matching project ([Shravani348/PreFlight](https://github.com/Shravani348/PreFlight)).
+4. **Civic Issues Reporting & Resolution Platform** — Smart India Hackathon-related prototype built with React Native, React.js, Node.js, Express.js, and MongoDB.
+5. **Agrishop** — Agriculture e-commerce web platform built with HTML, CSS, JavaScript, Tailwind CSS, PHP, and MySQL.
+6. **Developer Career Intelligence System** — AI-powered repository and skill analysis platform in development (`Priti` branch).
 
 ---
 
-## 📂 Project Structure
-priti-portfolio/
-│── public/
-│── src/
-│ ├── components/
-│ ├── pages/
-│ ├── assets/
-│ └── App.tsx
-│── package.json
-│── vite.config.ts
+## Tech Stack
 
+- **Frontend**: React 18, TypeScript, Vite
+- **Styling & UI**: Tailwind CSS, shadcn/ui, Lucide React
+- **Motion & Routing**: Framer Motion, React Router DOM
+- **Contact**: `@emailjs/browser`
+- **Testing & Linting**: Vitest, Testing Library, ESLint
 
+---
 
-## ⚙️ Installation and Setup
+## Project Structure
 
-To run this project locally, follow these steps:
+```text
+priti-portfolio-main/
+├── public/
+│   ├── logo.png
+│   └── Priti Ahire Resume.pdf
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── ui/
+│   │   ├── Navbar.tsx
+│   │   ├── HeroSection.tsx
+│   │   ├── AboutSection.tsx
+│   │   ├── EducationSection.tsx
+│   │   ├── SkillsSection.tsx
+│   │   ├── ExperienceSection.tsx
+│   │   ├── ProjectsSection.tsx
+│   │   ├── ProjectCard.tsx
+│   │   ├── ProjectVisual.tsx
+│   │   ├── ProjectModal.tsx
+│   │   ├── AchievementsSection.tsx
+│   │   ├── ResumeModal.tsx
+│   │   ├── ContactSection.tsx
+│   │   ├── CommandPalette.tsx
+│   │   └── Footer.tsx
+│   ├── data/
+│   │   ├── profile.ts
+│   │   ├── projects.ts
+│   │   └── skills.ts
+│   ├── hooks/
+│   ├── pages/
+│   └── test/
+├── .env.example
+├── index.html
+├── package.json
+└── vite.config.ts
+```
+
+---
+
+## Local Setup & Scripts
 
 ```bash
 git clone https://github.com/Priti30-ai/priti-portfolio.git
 cd priti-portfolio
 npm install
 npm run dev
+```
 
-📬 Contact
+### Optional EmailJS Configuration
 
-If you would like to connect or collaborate, feel free to reach out:
+Copy `.env.example` to `.env` and populate your EmailJS public credentials:
 
-Email: ahirepritiii@gmail.com
-LinkedIn: https://linkedin.com/in/ahire-priti
-GitHub: https://github.com/Priti30-ai 
+```env
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```
+
+### Available Commands
+
+- `npm run dev` — Start local Vite development server (`http://localhost:8080`)
+- `npm run build` — Build production bundle into `dist/`
+- `npm run preview` — Preview production build locally
+- `npm run lint` — Run ESLint across the codebase
+- `npm test` — Run Vitest unit and UI tests
+
+---
+
+## Connect
+
+- **Email**: [ahirepritiii@gmail.com](mailto:ahirepritiii@gmail.com)
+- **GitHub**: [github.com/Priti30-ai](https://github.com/Priti30-ai)
+- **LinkedIn**: [linkedin.com/in/ahire-priti](https://www.linkedin.com/in/ahire-priti)
+- **LeetCode**: [leetcode.com/Priti_30](https://leetcode.com/Priti_30)

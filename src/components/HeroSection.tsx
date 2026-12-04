@@ -1,174 +1,205 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Github, Linkedin, ExternalLink, Download, Mail } from "lucide-react";
-import profile from "@/assets/profile-professional.png";
+import {
+  Github,
+  Linkedin,
+  Code,
+  Download,
+  FileText,
+  ArrowRight,
+  Terminal,
+} from "lucide-react";
+import profileImg from "@/assets/profile-professional.png";
+import { PROFILE } from "@/data/profile";
 
-const socials = [
-  { icon: Github, href: "https://github.com/Priti30-ai", label: "GitHub" },
-  { icon: Linkedin, href: "https://www.linkedin.com/in/ahire-priti", label: "LinkedIn" },
-  { icon: ExternalLink, href: "https://leetcode.com/Priti_30", label: "LeetCode" },
-];
+interface HeroSectionProps {
+  onOpenResume: () => void;
+}
 
-const HeroSection = () => {
+const useTypingRoles = (roles: string[]) => {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [charCount, setCharCount] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const currentRole = roles[roleIndex] ?? "";
+    if (prefersReduced) {
+      setCharCount(currentRole.length);
+      return;
+    }
+
+    let timeoutId: number;
+    if (!deleting && charCount < currentRole.length) {
+      timeoutId = window.setTimeout(() => setCharCount((c) => c + 1), 42);
+    } else if (!deleting && charCount === currentRole.length) {
+      timeoutId = window.setTimeout(() => setDeleting(true), 1900);
+    } else if (deleting && charCount > 0) {
+      timeoutId = window.setTimeout(() => setCharCount((c) => c - 1), 22);
+    } else {
+      setDeleting(false);
+      setRoleIndex((i) => (i + 1) % roles.length);
+    }
+
+    return () => window.clearTimeout(timeoutId);
+  }, [charCount, deleting, roleIndex, roles]);
+
+  return (roles[roleIndex] ?? "").slice(0, charCount);
+};
+
+const HeroSection = ({ onOpenResume }: HeroSectionProps) => {
+  const typedRole = useTypingRoles(PROFILE.heroRoles);
+
   return (
-    <section className="relative section-padding overflow-hidden">
-
-      {/* Background glow orbs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-primary/10 blur-[120px] animate-pulse-glow" />
+    <section
+      id="home"
+      className="relative pt-28 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 px-5 sm:px-8 lg:px-12 overflow-hidden"
+    >
+      {/* Subtle architectural grid & soft gradient wash */}
+      <div aria-hidden="true" className="absolute inset-0 bg-tech-grid opacity-30 pointer-events-none" />
       <div
-        className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-accent/10 blur-[120px] animate-pulse-glow"
-        style={{ animationDelay: "1.5s" }}
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-transparent via-background/50 to-background pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -top-28 right-1/4 w-[28rem] h-[28rem] rounded-full bg-primary/15 blur-[140px] pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-1/4 w-[22rem] h-[22rem] rounded-full bg-accent/12 blur-[130px] pointer-events-none"
       />
 
       <div className="container-narrow relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-10">
+          {/* Left Content */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-7 text-center lg:text-left"
+          >
+            <p className="text-xs sm:text-sm font-mono font-semibold tracking-[0.22em] uppercase text-primary mb-4">
+              {PROFILE.fullName}
+            </p>
 
-        {/* MAIN FLEX CONTAINER */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12"
-        >
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.45rem] xl:text-6xl font-bold font-display tracking-tight leading-[1.08] mb-5">
+              {PROFILE.heroHeadlinePrefix}{" "}
+              <span className="gradient-text">{PROFILE.heroHeadlineAccent}</span>
+            </h1>
 
-          {/* LEFT SIDE - TEXT */}
-          <div className="text-center lg:text-left max-w-2xl">
+            <p className="text-sm sm:text-base font-medium text-foreground/85 mb-3">
+              {PROFILE.designation}
+            </p>
 
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="text-base font-mono text-primary mb-4 tracking-widest uppercase"
+            {/* Subtle Animated Role */}
+            <div
+              className="h-7 mb-6 flex items-center justify-center lg:justify-start gap-2 font-mono text-xs sm:text-sm text-accent"
+              aria-live="polite"
             >
-              Hello, I'm
-            </motion.p>
+              <Terminal size={14} className="shrink-0" />
+              <span>{typedRole}</span>
+              <span className="inline-block w-1.5 h-4 bg-accent animate-pulse" aria-hidden="true" />
+            </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.7 }}
-              className="text-6xl sm:text-7xl lg:text-8xl font-bold font-display mb-6 leading-tight"
-            >
-              <span className="gradient-text">Priti Ahire</span>
-            </motion.h1>
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+              {PROFILE.heroIntro}
+            </p>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.7 }}
-              className="text-xl sm:text-2xl text-muted-foreground mb-4"
-            >
-              Passionate about AI, ML & Data Science · MERN Stack Developer · Exploring Cloud Technologies
-            </motion.p>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.7 }}
-              className="text-lg text-muted-foreground/70 mb-10"
-            >
-              I build scalable web applications using MERN and explore AI/ML & Data Science to develop intelligent, real-world solutions. Continuously learning and growing in Cloud technologies and modern software development.
-            </motion.p>
-
-            {/* CTA Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.6 }}
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-10"
-            >
+            {/* Primary Actions */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 mb-8">
               <a
                 href="#projects"
-                className="gradient-bg text-primary-foreground px-8 py-3 rounded-lg text-lg font-medium hover:opacity-90 transition-all duration-200 hover:shadow-lg hover:shadow-primary/20"
+                className="gradient-bg text-primary-foreground px-6 py-3 rounded-lg text-sm sm:text-base font-medium hover:opacity-90 transition-opacity shadow-sm inline-flex items-center gap-2"
               >
-                View Projects
+                <span>Explore Projects</span>
+                <ArrowRight size={16} />
               </a>
 
               <a
-                href="/Priti Ahire Resume.pdf"
+                href={PROFILE.resumePath}
+                download={PROFILE.resumeDownloadName}
+                className="px-5 py-3 rounded-lg text-sm sm:text-base font-medium border border-border bg-card text-foreground hover:border-primary/50 transition-colors inline-flex items-center gap-2"
+              >
+                <Download size={16} className="text-primary" />
+                <span>Download Resume</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className="px-4 py-3 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1.5"
+              >
+                <FileText size={15} />
+                <span>Preview</span>
+              </button>
+            </div>
+
+            {/* Social Links */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+              <a
+                href="https://github.com/Priti30-ai"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass px-8 py-3 rounded-lg text-lg font-medium text-foreground hover:bg-secondary transition-all duration-200 flex items-center gap-2"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-border/80 bg-card/60 text-xs sm:text-sm text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors"
               >
-                <Download size={20} />
-                View Resume
+                <Github size={15} />
+                <span>GitHub</span>
               </a>
-
               <a
-                href="#contact"
-                className="border border-border px-8 py-3 rounded-lg text-lg font-medium text-muted-foreground hover:text-foreground hover:border-primary/50 transition-all duration-200 flex items-center gap-2"
+                href="https://www.linkedin.com/in/ahire-priti"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-border/80 bg-card/60 text-xs sm:text-sm text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors"
               >
-                <Mail size={20} />
-                Contact
+                <Linkedin size={15} />
+                <span>LinkedIn</span>
               </a>
-            </motion.div>
-
-            {/* Social Icons */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1 }}
-              className="flex items-center justify-center lg:justify-start gap-6"
-            >
-              {socials.map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="text-muted-foreground hover:text-primary transition-colors duration-200 p-2"
-                >
-                  <Icon size={24} />
-                </a>
-              ))}
-            </motion.div>
-
-          </div>
-
-          {/* RIGHT SIDE - PROFILE IMAGE */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.6, duration: 0.8 }}
-            className="flex justify-center"
-          >
-            <div className="relative w-64 sm:w-72 lg:w-80">
-
-              {/* Glow background */}
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-primary to-accent blur-2xl opacity-30"></div>
-
-              {/* Image container */}
-              <div className="relative rounded-3xl overflow-hidden border border-border shadow-xl">
-                <img
-                  src={profile}
-                  alt="Priti"
-                  className="w-full h-auto object-cover"
-                />
-              </div>
-
+              <a
+                href="https://leetcode.com/Priti_30"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-border/80 bg-card/60 text-xs sm:text-sm text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors"
+              >
+                <Code size={15} />
+                <span>LeetCode</span>
+              </a>
             </div>
           </motion.div>
 
-        </motion.div>
-
-        {/* Scroll Indicator OUTSIDE flex container */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        >
-          <div className="w-5 h-8 rounded-full border-2 border-muted-foreground/30 flex justify-center pt-1.5">
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-              className="w-1 h-1 rounded-full bg-primary"
-            />
-          </div>
-        </motion.div>
-
+          {/* Right Portrait */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.55, delay: 0.12 }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
+            <div className="relative w-64 sm:w-72 lg:w-80 xl:w-[22rem]">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-primary/25 via-accent/15 to-transparent blur-2xl opacity-80"
+              />
+              <div className="relative rounded-2xl overflow-hidden border border-border bg-card shadow-2xl">
+                <img
+                  src={profileImg}
+                  alt="Priti Shashikant Ahire"
+                  width={352}
+                  height={440}
+                  className="w-full h-auto object-cover object-top block"
+                />
+              </div>
+              <div className="mt-3 flex items-center justify-between px-1 text-xs font-mono text-muted-foreground">
+                <span>Third Year B.E. IT</span>
+                <span className="text-primary">DYP Pimpri, Pune</span>
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
-    
   );
 };
 

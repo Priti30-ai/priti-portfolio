@@ -1,83 +1,78 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Code2, Brain, Rocket, Target } from "lucide-react";
+import { Code2, Brain, Sparkles, Cloud, Target, type LucideIcon } from "lucide-react";
+import { INTEREST_PILLARS, PROFILE, type InterestItem } from "@/data/profile";
 
-const highlights = [
-  { 
-    icon: Code2, 
-    title: "Full-Stack MERN Development", 
-    desc: "Designing scalable, responsive, and efficient web applications using MongoDB, Express, React, and Node.js." 
-  },
-  { 
-    icon: Brain, 
-    title: "AI/ML & Data Science", 
-    desc: "Building intelligent systems using deep learning models and data-driven methodologies." 
-  },
-  { 
-    icon: Rocket, 
-    title: "Cloud & Deployment", 
-    desc: "Exploring cloud platforms and modern deployment practices for production-ready applications." 
-  },
-  { 
-    icon: Target, 
-    title: "Analytical Problem Solving", 
-    desc: "Strong logical thinking with a focus on solving real-world challenges efficiently." 
-  },
-];
+const iconMap: Record<InterestItem["iconName"], LucideIcon> = {
+  Code2,
+  Brain,
+  Sparkles,
+  Cloud,
+  Target,
+};
 
 const AboutSection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="about" className="section-padding" ref={ref}>
+    <section id="about" className="section-padding border-t border-border/50" ref={ref}>
       <div className="container-narrow">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <p className="text-sm font-mono text-primary mb-2 tracking-widest uppercase">
-            About Me
-          </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left: Concise Identity Statement */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-5 text-center lg:text-left space-y-5"
+          >
+            <div>
+              <p className="section-eyebrow">About</p>
+              <h2 className="section-title">
+                Practical Engineering.{" "}
+                <span className="gradient-text">Intelligent Systems.</span>
+              </h2>
+            </div>
 
-          <h2 className="text-3xl sm:text-4xl font-bold font-display mb-8 leading-tight">
-            Innovating smart technologies. 
-            <span className="gradient-text"> Exploring scalable vision.</span>
-          </h2>
+            <p className="text-base sm:text-lg font-medium text-foreground/90 leading-relaxed">
+              {PROFILE.aboutStatement}
+            </p>
 
-          <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl mb-12">
-            I am a passionate developer focused on building scalable web applications using the MERN stack 
-            while actively exploring AI/ML and Data Science to create intelligent, data-driven solutions. 
-            I enjoy transforming complex ideas into efficient, real-world applications and continuously 
-            expanding my expertise in Cloud technologies and modern software architecture. 
-            My goal is to grow as a versatile engineer who bridges full-stack development with intelligent systems.
-          </p>
-        </motion.div>
+            <p className="text-sm text-muted-foreground leading-relaxed lg:prose-justify">
+              {PROFILE.aboutSubtext}
+            </p>
+          </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-          {highlights.map(({ icon: Icon, title, desc }, i) => (
-            <motion.div
-              key={title}
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.2 + i * 0.1 }}
-              className="glass rounded-xl p-8 hover:glow transition-all duration-300 group hover:-translate-y-2"
-            >
-              <div className="w-14 h-14 rounded-lg gradient-bg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <Icon size={26} className="text-primary-foreground" />
-              </div>
-
-              <h3 className="font-semibold text-foreground mb-3 text-xl">
-                {title}
-              </h3>
-
-              <p className="text-base text-muted-foreground leading-relaxed">
-                {desc}
-              </p>
-            </motion.div>
-          ))}
+          {/* Right: Visual Focus Pillars (Low text, high visual scan) */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {INTEREST_PILLARS.map((item, i) => {
+              const Icon = iconMap[item.iconName];
+              const isLast = i === INTEREST_PILLARS.length - 1;
+              return (
+                <motion.div
+                  key={item.id}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.35, delay: 0.06 + i * 0.05 }}
+                  className={`glass rounded-xl p-4 sm:p-5 flex items-center gap-4 hover:border-primary/45 hover:glow transition-all duration-300 group ${
+                    isLast ? "sm:col-span-2" : ""
+                  }`}
+                >
+                  <div className="w-11 h-11 rounded-lg gradient-bg flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <Icon size={20} className="text-primary-foreground" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-semibold text-foreground text-sm sm:text-base leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs font-mono text-muted-foreground mt-1 truncate">
+                      {item.tag}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
