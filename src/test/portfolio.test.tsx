@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent, within, waitFor } from "@testing-library/react";
 import App from "@/App";
 import { PROJECTS } from "@/data/projects";
+import { CERTIFICATIONS } from "@/data/profile";
 import { SKILL_CATEGORIES } from "@/data/skills";
 
 describe("Portfolio data integrity", () => {
@@ -43,16 +44,44 @@ describe("Portfolio data integrity", () => {
       "Cloud & Tools",
     ]);
   });
+
+  it("contains only the two requested e-Yantra and NPTEL certificates without scores or MathWorks courses", () => {
+    expect(CERTIFICATIONS).toHaveLength(2);
+    expect(CERTIFICATIONS).toEqual([
+      {
+        id: "eyantra-embedded-robotics",
+        name: "e-Yantra – Basics of Embedded Systems and Robotics",
+        issuer: "IIT Bombay",
+        dateLabel: "September 2024",
+        description: expect.any(String),
+      },
+      {
+        id: "nptel-dbms",
+        name: "NPTEL – Introduction to Database Systems",
+        issuer: "IIT Madras",
+        dateLabel: "January–April 2026",
+        description: expect.any(String),
+      },
+    ]);
+    const serialized = JSON.stringify(CERTIFICATIONS).toLowerCase();
+    expect(serialized).not.toContain("matlab");
+    expect(serialized).not.toContain("mathworks");
+    expect(serialized).not.toContain("onramp");
+  });
 });
 
 describe("Portfolio UI interactions", () => {
-  it("renders all primary sections including Second Year CGPA 9.35, Third Year B.E. IT, internship, and certifications", () => {
+  it("renders all primary sections including Second Year CGPA 9.35, Third Year B.E. IT, internship, and updated certifications", () => {
     render(<App />);
     expect(screen.getAllByText(/Priti Shashikant Ahire/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Third Year/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Second Year CGPA.*9\.35/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/Sumago Infotech, Nashik/i)).toBeInTheDocument();
-    expect(screen.getByText(/MATLAB Onramp/i)).toBeInTheDocument();
+    expect(screen.getByText(/e-Yantra – Basics of Embedded Systems and Robotics/i)).toBeInTheDocument();
+    expect(screen.getByText(/NPTEL – Introduction to Database Systems/i)).toBeInTheDocument();
+    expect(screen.queryByText(/MATLAB Onramp/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Statistics Onramp/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Machine Learning Onramp/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/0\.8837/)).not.toBeInTheDocument();
 
     for (const id of [

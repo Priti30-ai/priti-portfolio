@@ -235,24 +235,19 @@ export const PROJECT_EXPERIENCES: ProjectExperienceItem[] = [
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
-    id: "matlab-onramp",
-    name: "MATLAB Onramp",
-    issuer: "MathWorks",
-    dateLabel: "Listed on Resume (Upload pending)",
-    description: "Fundamentals of MATLAB programming, matrix operations, and data visualization.",
+    id: "eyantra-embedded-robotics",
+    name: "e-Yantra – Basics of Embedded Systems and Robotics",
+    issuer: "IIT Bombay",
+    dateLabel: "September 2024",
+    description:
+      "Completed foundational training in embedded systems concepts, microcontrollers, and robotics fundamentals.",
   },
   {
-    id: "statistics-onramp",
-    name: "Statistics Onramp",
-    issuer: "MathWorks",
-    dateLabel: "Listed on Resume (Upload pending)",
-    description: "Core statistical distributions, hypothesis concepts, and exploratory data analysis.",
-  },
-  {
-    id: "ml-onramp",
-    name: "Machine Learning Onramp",
-    issuer: "MathWorks",
-    dateLabel: "Listed on Resume (Upload pending)",
-    description: "Introduction to supervised machine learning models and classification workflows.",
+    id: "nptel-dbms",
+    name: "NPTEL – Introduction to Database Systems",
+    issuer: "IIT Madras",
+    dateLabel: "January–April 2026",
+    description:
+      "Completed coursework covering relational database design, SQL querying, normalization, and transaction concepts.",
   },
 ];
