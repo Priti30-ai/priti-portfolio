@@ -19,6 +19,7 @@ export interface EducationEntry {
   institution: string;
   location: string;
   badge: string;
+  academicHighlight?: string;
   summary: string;
 }
 
@@ -79,7 +80,7 @@ export const PROFILE = {
   aboutStatement:
     "An IT engineering student who enjoys building full-stack applications, exploring AI-powered solutions, and working with emerging technologies.",
   aboutSubtext:
-    "Currently pursuing Third Year B.E. in Information Technology at Dr. D. Y. Patil Institute of Technology, Pimpri, Pune (Direct Second Year admission) after completing a Diploma in Computer Technology at Government Polytechnic, Nashik.",
+    "Currently pursuing Third Year B.E. in Information Technology at Dr. D. Y. Patil Institute of Technology, Pimpri, Pune (Direct Second Year admission, Second Year CGPA: 9.35) after completing a Diploma in Computer Technology at Government Polytechnic, Nashik.",
   email: "ahirepritiii@gmail.com",
   resumePath: "/Priti Ahire Resume.pdf",
   resumeDownloadName: "Priti_Ahire_Resume.pdf",
@@ -153,6 +154,7 @@ export const EDUCATION_ITEMS: EducationEntry[] = [
     institution: "Dr. D. Y. Patil Institute of Technology, Pimpri, Pune",
     location: "Pimpri, Pune",
     badge: "Direct Second Year Admission",
+    academicHighlight: "Second Year CGPA: 9.35",
     summary:
       "Focusing on software engineering, data structures, databases, computer networks, cloud deployment, and applied AI/ML projects.",
   },

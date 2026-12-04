@@ -57,7 +57,7 @@ const HeroSection = ({ onOpenResume }: HeroSectionProps) => {
   return (
     <section
       id="home"
-      className="relative pt-28 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 px-5 sm:px-8 lg:px-12 overflow-hidden"
+      className="relative pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 px-5 sm:px-8 lg:px-12 overflow-hidden"
     >
       {/* Subtle architectural grid & soft gradient wash */}
       <div aria-hidden="true" className="absolute inset-0 bg-tech-grid opacity-30 pointer-events-none" />

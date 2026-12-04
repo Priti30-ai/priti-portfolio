@@ -46,12 +46,14 @@ describe("Portfolio data integrity", () => {
 });
 
 describe("Portfolio UI interactions", () => {
-  it("renders all primary sections including internship, certifications, and hero CTAs", () => {
+  it("renders all primary sections including Second Year CGPA 9.35, Third Year B.E. IT, internship, and certifications", () => {
     render(<App />);
     expect(screen.getAllByText(/Priti Shashikant Ahire/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Third Year/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Second Year CGPA.*9\.35/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/Sumago Infotech, Nashik/i)).toBeInTheDocument();
     expect(screen.getByText(/MATLAB Onramp/i)).toBeInTheDocument();
+    expect(screen.queryByText(/0\.8837/)).not.toBeInTheDocument();
 
     for (const id of [
       "home",

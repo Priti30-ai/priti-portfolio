@@ -64,7 +64,7 @@ const Navbar = ({ onOpenCommand }: NavbarProps) => {
         </a>
 
         {/* Desktop Links */}
-        <div className="hidden lg:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
           {NAV_SECTIONS.map((link) => {
             const isActive = activeSection === link.id;
             return (
@@ -72,7 +72,7 @@ const Navbar = ({ onOpenCommand }: NavbarProps) => {
                 key={link.id}
                 href={`#${link.id}`}
                 onClick={(e) => handleLinkClick(e, link.id)}
-                className={`relative px-3 py-1.5 text-sm font-medium rounded-md transition-colors duration-200 ${
+                className={`relative px-2.5 xl:px-3 py-1.5 text-[13px] xl:text-sm font-medium rounded-md transition-colors duration-200 whitespace-nowrap ${
                   isActive
                     ? "text-primary bg-primary/10"
                     : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
@@ -85,7 +85,7 @@ const Navbar = ({ onOpenCommand }: NavbarProps) => {
         </div>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onOpenCommand}
@@ -93,7 +93,7 @@ const Navbar = ({ onOpenCommand }: NavbarProps) => {
             className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md border border-border bg-secondary/50 text-xs text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
           >
             <Search size={13} />
-            <span>Quick Nav</span>
+            <span className="hidden xl:inline">Quick Nav</span>
             <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-background/80 border border-border">
               Ctrl K
             </kbd>

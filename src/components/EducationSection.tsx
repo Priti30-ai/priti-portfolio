@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { GraduationCap, MapPin } from "lucide-react";
+import { GraduationCap, MapPin, Award } from "lucide-react";
 import { EDUCATION_ITEMS } from "@/data/profile";
 
 const EducationSection = () => {
@@ -56,9 +56,17 @@ const EducationSection = () => {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-border/70 flex items-center gap-2 text-xs font-mono text-muted-foreground">
-                <MapPin size={13} />
-                <span>{item.location}</span>
+              <div className="pt-4 border-t border-border/70 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted-foreground">
+                <span className="inline-flex items-center gap-2">
+                  <MapPin size={13} />
+                  <span>{item.location}</span>
+                </span>
+                {item.academicHighlight && (
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/12 text-emerald-500 border border-emerald-500/30 font-semibold">
+                    <Award size={12} />
+                    <span>{item.academicHighlight}</span>
+                  </span>
+                )}
               </div>
             </motion.article>
           ))}
